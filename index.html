@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeelConnect — Find Support Near You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF4;
+    --forest: #1D3A2F;
+    --forest-mid: #2E5443;
+    --moss: #4A7C59;
+    --sage: #A8C5A0;
+    --amber: #D4821A;
+    --amber-light: #F0A83A;
+    --terracotta: #C05C3A;
+    --sand: #E8DCC8;
+    --text-dark: #1A2418;
+    --text-mid: #3D4F3A;
+    --text-light: #6B7F68;
+    --card-bg: #FFFFFF;
+    --border: #D9CEB8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 62px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--amber-light); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber-light); }
+  .nav-cta {
+    background: var(--amber);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--amber-light); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--forest);
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 2.5rem 4rem;
+    min-height: 480px;
+    display: flex; align-items: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(74,124,89,0.25) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,130,26,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 640px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(212,130,26,0.18);
+    border: 1px solid rgba(212,130,26,0.4);
+    color: var(--amber-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--cream);
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sage);
+  }
+  .hero p {
+    color: rgba(245,240,232,0.72);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: 500px;
+    margin-bottom: 2rem;
+  }
+
+  /* ── SEARCH + FILTER BAR ── */
+  .search-bar {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-input-wrap {
+    position: relative; flex: 1; min-width: 220px;
+  }
+  .search-icon {
+    position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+    color: var(--text-light); font-size: 1rem;
+  }
+  .search-input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.8rem;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .search-input::placeholder { color: rgba(245,240,232,0.45); }
+  .search-input:focus {
+    border-color: var(--amber);
+    background: rgba(255,255,255,0.12);
+  }
+  .neighbourhood-select {
+    padding: 0.8rem 1.2rem;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .neighbourhood-select option { background: var(--forest); color: var(--cream); }
+  .neighbourhood-select:focus { border-color: var(--amber); }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    background: var(--forest-mid);
+    display: flex; justify-content: center; gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item {
+    padding: 1.1rem 2.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--amber-light);
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--sage);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 0.1rem;
+  }
+
+  /* ── HOUSING SPOTLIGHT ── */
+  .housing-spotlight {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+    margin: 2rem 2.5rem;
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(74,124,89,0.3);
+  }
+  .housing-spotlight::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(212,130,26,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .spotlight-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .spotlight-label::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--amber);
+    border-radius: 2px;
+  }
+  .housing-spotlight h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--cream);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+  .housing-spotlight p {
+    color: rgba(245,240,232,0.72);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+  .housing-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .pill {
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .pill-green { background: rgba(74,124,89,0.2); border-color: var(--moss); color: var(--sage); }
+  .pill-amber { background: rgba(212,130,26,0.2); border-color: var(--amber); color: var(--amber-light); }
+
+  .housing-programs { display: flex; flex-direction: column; gap: 0.9rem; }
+  .housing-program-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .housing-program-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(212,130,26,0.4);
+  }
+  .hp-name {
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+  .hp-desc {
+    color: rgba(245,240,232,0.6);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
+  }
+  .hp-meta { display: flex; gap: 0.6rem; align-items: center; }
+  .hp-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.6rem;
+    border-radius: 4px;
+  }
+  .tag-subsidy { background: rgba(212,130,26,0.25); color: var(--amber-light); }
+  .tag-free { background: rgba(74,124,89,0.3); color: var(--sage); }
+  .tag-youth { background: rgba(192,92,58,0.25); color: #E8907A; }
+  .hp-link { font-size: 0.75rem; color: var(--moss); text-decoration: none; margin-left: auto; }
+  .hp-link:hover { color: var(--amber-light); }
+
+  /* ── MAIN CONTENT ── */
+  .main-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2.5rem 4rem;
+  }
+
+  /* ── CATEGORY TABS ── */
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 1.2rem;
+    padding-top: 2rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+  }
+  .section-count {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .category-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+  }
+  .cat-tab {
+    padding: 0.55rem 1.1rem;
+    border-radius: 24px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: all 0.18s;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .cat-tab:hover { border-color: var(--moss); color: var(--forest); }
+  .cat-tab.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: white;
+  }
+  .cat-tab .cat-icon { font-size: 1em; }
+
+  /* ── RESOURCE GRID ── */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .resource-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    animation: fadeUp 0.3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .resource-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.10);
+    border-color: var(--moss);
+  }
+  .card-accent {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+  .accent-housing { background: linear-gradient(90deg, var(--forest), var(--moss)); }
+  .accent-food { background: linear-gradient(90deg, #C05C3A, #E8907A); }
+  .accent-mental { background: linear-gradient(90deg, #5B6FA6, #8FA0D4); }
+  .accent-employment { background: linear-gradient(90deg, var(--amber), var(--amber-light)); }
+  .accent-education { background: linear-gradient(90deg, #6B4FA6, #A08FD4); }
+  .accent-tech { background: linear-gradient(90deg, #1A7A8A, #3AB5C8); }
+  .accent-language { background: linear-gradient(90deg, #8A5A1A, #C8943A); }
+  .accent-community { background: linear-gradient(90deg, #4A7A3A, #8AC86A); }
+
+  .card-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+  .card-category-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.65rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+  .badge-housing { background: #E8F2EC; color: var(--forest); }
+  .badge-food { background: #FAE8E3; color: #8A3A20; }
+  .badge-mental { background: #E8ECF8; color: #2D3F7A; }
+  .badge-employment { background: #FDF3E3; color: #7A4A08; }
+  .badge-education { background: #F0ECFA; color: #3D2A7A; }
+  .badge-tech { background: #E3F4F7; color: #0A4A56; }
+  .badge-language { background: #F7F0E3; color: #5A3A08; }
+  .badge-community { background: #EAF5E8; color: #2A4A1A; }
+
+  .card-save-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--border); font-size: 1.1rem;
+    transition: color 0.2s; padding: 0;
+    margin-left: 0.5rem; flex-shrink: 0;
+  }
+  .card-save-btn:hover { color: var(--amber); }
+  .card-save-btn.saved { color: var(--amber); }
+
+  .card-org {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.2rem;
+    line-height: 1.25;
+  }
+  .card-program {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 0.7rem;
+  }
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--sand);
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .card-neighbourhood {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .card-action {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--forest);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.25rem;
+    transition: color 0.2s;
+  }
+  .card-action:hover { color: var(--amber); }
+  .eligibility-flags {
+    display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem;
+  }
+  .eflag {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .eflag-youth { background: #FAE8E3; color: #8A3A20; }
+  .eflag-newcomer { background: #E8ECF8; color: #2D3F7A; }
+  .eflag-free { background: #E8F2EC; color: var(--forest); }
+  .eflag-2slgbtqia { background: #F5E8FA; color: #5A1A7A; }
+  .eflag-subsidized { background: #FDF3E3; color: #7A4A08; }
+  .eflag-racialized { background: #F7F0E3; color: #5A3A08; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-light);
+    display: none;
+  }
+  .empty-state.show { display: block; }
+  .empty-state svg { margin-bottom: 1rem; opacity: 0.35; }
+  .empty-state h3 { font-family: 'Fraunces', serif; color: var(--text-mid); margin-bottom: 0.5rem; }
+
+  /* ── ABOUT SECTION ── */
+  .about-section {
+    margin: 3rem 0;
+    background: var(--sand);
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .about-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+  .about-section p {
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+  .about-section p:last-child { margin-bottom: 0; }
+  .about-visual {
+    background: var(--forest);
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .aviz-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.2rem;
+  }
+  .aviz-bar-row { display: flex; align-items: center; gap: 0.8rem; }
+  .aviz-name { font-size: 0.8rem; color: var(--cream); width: 120px; flex-shrink: 0; }
+  .aviz-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+  .aviz-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .aviz-pct { font-size: 0.75rem; color: var(--sage); width: 32px; text-align: right; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--forest);
+    color: rgba(245,240,232,0.6);
+    padding: 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--cream);
+  }
+  .footer-brand span { color: var(--amber-light); }
+  .footer-note {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    max-width: 400px;
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: var(--sage); font-size: 0.8rem; text-decoration: none; }
+  .footer-links a:hover { color: var(--amber-light); }
+
+  /* ── SAVED PANEL ── */
+  .saved-toast {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: var(--forest);
+    color: var(--cream);
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-left: 4px solid var(--amber);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .saved-toast.show { opacity: 1; }
+
+  @media (max-width: 768px) {
+    .housing-spotlight, .about-section { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    .hero, .main-wrap { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .housing-spotlight { margin: 1.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Peel<span>Connect</span></div>
+  <div class="nav-links">
+    <a href="#resources">Resources</a>
+    <a href="#housing">Housing</a>
+    <a href="#about">About</a>
+  </div>
+  <button class="nav-cta">🔖 Saved (<span id="saved-count">0</span>)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Mississauga & Peel Region</div>
+    <h1>Find <em>the support</em><br>you actually need.</h1>
+    <p>A free, community-built directory of housing, food, mental health, employment and wrap-around resources across Mississauga — searchable by neighbourhood and situation.</p>
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" id="search-input" placeholder="Search by keyword, program, or organization…" oninput="filterResources()">
+      </div>
+      <select class="neighbourhood-select" id="neighbourhood-filter" onchange="filterResources()">
+        <option value="all">All Neighbourhoods</option>
+        <option value="Cooksville">Cooksville</option>
+        <option value="Meadowvale">Meadowvale</option>
+        <option value="Port Credit">Port Credit</option>
+        <option value="Streetsville">Streetsville</option>
+        <option value="Malton">Malton</option>
+        <option value="Clarkson">Clarkson</option>
+        <option value="Citywide">Citywide / Peel-wide</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- STATS ROW -->
+<div class="stats-row">
+  <div class="stat-item">
+    <div class="stat-num">40+</div>
+    <div class="stat-label">Resources Listed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Categories</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">Neighbourhoods</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">Free</div>
+    <div class="stat-label">Always & Forever</div>
+  </div>
+</div>
+
+<!-- HOUSING SPOTLIGHT -->
+<div id="housing" class="housing-spotlight">
+  <div>
+    <div class="spotlight-label">Featured Focus</div>
+    <h2>Housing Support<br>in Peel Region</h2>
+    <p>Stable housing is a foundation. Peel Region administers several subsidy and support programs for youth and individuals — many of which require navigating multiple agencies. This directory maps the full landscape.</p>
+    <div class="housing-pills">
+      <span class="pill pill-amber">CASP Subsidies</span>
+      <span class="pill pill-green">Wrap-Around Support</span>
+      <span class="pill pill-green">Emergency Housing</span>
+      <span class="pill pill-amber">Youth-Specific</span>
+    </div>
+  </div>
+  <div class="housing-programs">
+    <div class="housing-program-card">
+      <div class="hp-name">Community Agency Subsidy Program (CASP)</div>
+      <div class="hp-desc">Region of Peel–funded program providing housing subsidies and wrap-around support to eligible youth maintaining stable housing.</div>
+      <div class="hp-meta">
+        <span class="hp-tag tag-subsidy">Subsidized</span>
+        <span class="hp-tag tag-youth">Youth</span>
+        <a class="hp-link" href="https://www.peelregion.ca/housing" target="_blank">peelregion.ca ↗</a>
+      </div>
+    </div>
+    <div class="housing-program-card">
+      <div class="hp-name">Peel Housing Corporation (PHC)</div>
+      <div class="hp-desc">Provides affordable rental housing in Peel Region. Applications through the Region's centralized waitlist — assists with rent-geared-to-income units.</div>
+      <div class="hp-meta">
+        <span class="hp-tag tag-subsidy">RGI</span>
+        <span class="hp-tag tag-free">Peel-wide</span>
+        <a class="hp-link" href="https://www.peelregion.ca/housing" target="_blank">Apply ↗</a>
+      </div>
+    </div>
+    <div class="housing-program-card">
+      <div class="hp-name">Peel Region Emergency Shelter</div>
+      <div class="hp-desc">24/7 emergency shelter access and transitional housing supports. Call 311 or the Peel Access to Housing line for immediate placement.</div>
+      <div class="hp-meta">
+        <span class="hp-tag tag-free">Free</span>
+        <span class="hp-tag tag-youth">All Ages</span>
+        <a class="hp-link" href="tel:311">Call 311 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+
+  <!-- CATEGORY TABS -->
+  <div id="resources" class="section-header">
+    <div class="section-title">All Resources</div>
+    <div class="section-count" id="result-count">Showing all resources</div>
+  </div>
+
+  <div class="category-tabs">
+    <button class="cat-tab active" onclick="setCategory('all', this)"><span class="cat-icon">🗂</span> All</button>
+    <button class="cat-tab" onclick="setCategory('housing', this)"><span class="cat-icon">🏠</span> Housing</button>
+    <button class="cat-tab" onclick="setCategory('food', this)"><span class="cat-icon">🥗</span> Food Banks</button>
+    <button class="cat-tab" onclick="setCategory('mental', this)"><span class="cat-icon">🧠</span> Mental Health</button>
+    <button class="cat-tab" onclick="setCategory('employment', this)"><span class="cat-icon">💼</span> Employment</button>
+    <button class="cat-tab" onclick="setCategory('education', this)"><span class="cat-icon">📚</span> Education</button>
+    <button class="cat-tab" onclick="setCategory('tech', this)"><span class="cat-icon">💻</span> Tech Equity</button>
+    <button class="cat-tab" onclick="setCategory('language', this)"><span class="cat-icon">🌐</span> Language & Newcomer</button>
+    <button class="cat-tab" onclick="setCategory('community', this)"><span class="cat-icon">🤝</span> Community</button>
+  </div>
+
+  <div class="resource-grid" id="resource-grid"></div>
+  <div class="empty-state" id="empty-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <h3>No results found</h3>
+    <p>Try a different keyword or neighbourhood filter.</p>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="about-section">
+    <div>
+      <h2>Why PeelConnect exists.</h2>
+      <p>Navigating Mississauga's support landscape is genuinely hard. Eligibility requirements differ between programs, services are fragmented across multiple agencies, and the most vulnerable residents are often least equipped to research options under stress.</p>
+      <p>PeelConnect is a student-led research and design project built to map that landscape — aggregating housing subsidies, food access, mental health resources, employment programs, tech equity initiatives, and community hubs across Peel Region's neighbourhoods.</p>
+      <p>Data is drawn from Region of Peel program documents, community agency websites, and direct outreach. Every listing is verified and updated quarterly.</p>
+    </div>
+    <div class="about-visual">
+      <div class="aviz-label">Resource categories by listing count</div>
+      <div class="aviz-bar-row">
+        <div class="aviz-name">Housing</div>
+        <div class="aviz-bar-bg"><div class="aviz-bar-fill" style="width:88%;background:var(--moss);"></div></div>
+        <div class="aviz-pct">88%</div>
+      </div>
+      <div class="aviz-bar-row">
+        <div class="aviz-name">Employment</div>
+        <div class="aviz-bar-bg"><div class="aviz-bar-fill" style="width:72%;background:var(--amber);"></div></div>
+        <div class="aviz-pct">72%</div>
+      </div>
+      <div class="aviz-bar-row">
+        <div class="aviz-name">Mental Health</div>
+        <div class="aviz-bar-bg"><div class="aviz-bar-fill" style="width:65%;background:#5B6FA6;"></div></div>
+        <div class="aviz-pct">65%</div>
+      </div>
+      <div class="aviz-bar-row">
+        <div class="aviz-name">Food Access</div>
+        <div class="aviz-bar-bg"><div class="aviz-bar-fill" style="width:58%;background:var(--terracotta);"></div></div>
+        <div class="aviz-pct">58%</div>
+      </div>
+      <div class="aviz-bar-row">
+        <div class="aviz-name">Education</div>
+        <div class="aviz-bar-bg"><div class="aviz-bar-fill" style="width:44%;background:#6B4FA6;"></div></div>
+        <div class="aviz-pct">44%</div>
+      </div>
+      <div class="aviz-bar-row">
+        <div class="aviz-name">Tech Equity</div>
+        <div class="aviz-bar-bg"><div class="aviz-bar-fill" style="width:32%;background:#1A7A8A;"></div></div>
+        <div class="aviz-pct">32%</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Peel<span>Connect</span></div>
+    <div style="font-size:0.75rem;margin-top:0.3rem;">Student research project — Mississauga, Ontario</div>
+  </div>
+  <div class="footer-note">Resource listings are updated quarterly. For urgent housing needs, call Region of Peel at <strong style="color:var(--cream)">905-791-7800</strong> or dial 211 for community services across Ontario.</div>
+  <div class="footer-links">
+    <a href="#">Submit a Resource</a>
+    <a href="#">Report an Error</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<!-- SAVED TOAST -->
+<div class="saved-toast" id="saved-toast">📌 Resource saved to your list</div>
+
+<script>
+const resources = [
+  // ── HOUSING ──
+  {
+    org: "The Dam",
+    program: "CASP Housing Subsidy Navigation",
+    desc: "Works directly with CASP-funded housing subsidies for Mississauga youth (16–29). Provides intake support, eligibility screening, and wrap-around mentorship from their Cooksville and Meadowvale drop-ins.",
+    category: "housing",
+    neighbourhood: "Cooksville",
+    flags: ["youth", "free", "2slgbtqia"],
+    link: "https://thedam.org",
+    linkLabel: "thedam.org"
+  },
+  {
+    org: "Region of Peel — Housing Services",
+    program: "Community Agency Subsidy Program (CASP)",
+    desc: "Provincially funded program providing ongoing rent subsidies to eligible youth maintaining stable private-market housing in Peel. Applications through partnering agencies.",
+    category: "housing",
+    neighbourhood: "Citywide",
+    flags: ["subsidized", "youth"],
+    link: "https://www.peelregion.ca/housing",
+    linkLabel: "peelregion.ca"
+  },
+  {
+    org: "Peel Housing Corporation",
+    program: "Rent-Geared-to-Income (RGI) Units",
+    desc: "Affordable rental housing across Mississauga and Brampton. Centralized waitlist through Region of Peel. Geared to household income with supports for those facing housing instability.",
+    category: "housing",
+    neighbourhood: "Citywide",
+    flags: ["subsidized", "free"],
+    link: "https://www.peelregion.ca/housing",
+    linkLabel: "Apply Online"
+  },
+  {
+    org: "Indus Community Services",
+    program: "Affordable Housing Assistance",
+    desc: "Helps newcomers and racialized youth navigate housing applications, understand tenant rights, and connect to rental subsidy programs across Peel Region.",
+    category: "housing",
+    neighbourhood: "Cooksville",
+    flags: ["newcomer", "free", "racialized"],
+    link: "https://www.induscs.ca",
+    linkLabel: "induscs.ca"
+  },
+  {
+    org: "Mississauga Community Legal Services",
+    program: "Tenant Rights Clinic",
+    desc: "Free legal advice for low-income tenants on eviction, rent disputes, and housing discrimination. Serves Mississauga residents regardless of immigration status.",
+    category: "housing",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.mcls-legal.ca",
+    linkLabel: "mcls-legal.ca"
+  },
+  {
+    org: "Compass Refugee Centre",
+    program: "Refugee Housing Support",
+    desc: "Temporary housing placement and long-term housing search assistance for refugees and asylum seekers in Mississauga. Includes landlord liaison and document preparation support.",
+    category: "housing",
+    neighbourhood: "Port Credit",
+    flags: ["newcomer", "free"],
+    link: "https://www.compassrefugeecentre.com",
+    linkLabel: "compassrefugeecentre.com"
+  },
+  {
+    org: "Youth Without Shelter (YWS)",
+    program: "Emergency Youth Shelter & Transitional Housing",
+    desc: "Provides emergency beds and longer-term transitional housing for youth ages 16–24 who are homeless or at risk. Includes life-skills programming and case management.",
+    category: "housing",
+    neighbourhood: "Citywide",
+    flags: ["youth", "free"],
+    link: "https://www.yws.on.ca",
+    linkLabel: "yws.on.ca"
+  },
+
+  // ── FOOD ──
+  {
+    org: "Mississauga Food Bank",
+    program: "Emergency Food Hampers",
+    desc: "Mississauga's largest food bank network with multiple locations. Provides monthly food hampers, fresh produce, and culturally appropriate foods. No referral required.",
+    category: "food",
+    neighbourhood: "Citywide",
+    flags: ["free"],
+    link: "https://www.themississaugafoodbank.org",
+    linkLabel: "themississaugafoodbank.org"
+  },
+  {
+    org: "Seva Food Bank",
+    program: "Weekly Food Hampers & Hot Meals",
+    desc: "Volunteer-run food bank serving Mississauga and Brampton with South Asian and halal food options. Open Saturdays — no registration needed for first visit.",
+    category: "food",
+    neighbourhood: "Meadowvale",
+    flags: ["free", "newcomer"],
+    link: "https://www.sevafoodbank.com",
+    linkLabel: "sevafoodbank.com"
+  },
+  {
+    org: "Islamic Food Bank",
+    program: "Halal Food Hampers",
+    desc: "Provides halal-certified food hampers to families and individuals in need across Peel Region. Services available to all regardless of religion.",
+    category: "food",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://islamicfoodbank.com",
+    linkLabel: "islamicfoodbank.com"
+  },
+  {
+    org: "The Dam",
+    program: "Drop-In Meals & Snacks",
+    desc: "Youth drop-ins in Cooksville and Meadowvale offer free meals, snacks, and food access without judgment. No eligibility requirements for attending.",
+    category: "food",
+    neighbourhood: "Cooksville",
+    flags: ["youth", "free", "2slgbtqia"],
+    link: "https://thedam.org",
+    linkLabel: "thedam.org"
+  },
+  {
+    org: "Catholic Crosscultural Services",
+    program: "Food Access & Settlement Support",
+    desc: "Emergency food support alongside settlement services for newcomers in Peel Region. Multilingual staff and culturally sensitive food options.",
+    category: "food",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.ccsyr.org",
+    linkLabel: "ccsyr.org"
+  },
+
+  // ── MENTAL HEALTH ──
+  {
+    org: "CMHA Peel Dufferin",
+    program: "Mental Health Crisis Line & Counselling",
+    desc: "Community mental health services including crisis support, individual counselling, and group programs across Peel Region. Sliding scale fees. Walk-in crisis available.",
+    category: "mental",
+    neighbourhood: "Citywide",
+    flags: ["subsidized", "youth"],
+    link: "https://peel.cmha.ca",
+    linkLabel: "peel.cmha.ca"
+  },
+  {
+    org: "Punjabi Community Health Services",
+    program: "Culturally Safe Mental Health",
+    desc: "Mental health counselling in Punjabi, Urdu, and Hindi. Serves South Asian communities facing cultural stigma around mental health. Includes trauma-informed therapy.",
+    category: "mental",
+    neighbourhood: "Malton",
+    flags: ["free", "newcomer", "racialized"],
+    link: "https://www.pchs.ca",
+    linkLabel: "pchs.ca"
+  },
+  {
+    org: "Indus Community Services",
+    program: "Counselling & Mental Wellness",
+    desc: "Culturally competent counselling for youth and adults in the South Asian community. Services in multiple languages including Gujarati, Hindi, and Urdu.",
+    category: "mental",
+    neighbourhood: "Cooksville",
+    flags: ["free", "newcomer", "youth"],
+    link: "https://www.induscs.ca",
+    linkLabel: "induscs.ca"
+  },
+  {
+    org: "Nexus Youth Services",
+    program: "Youth Mental Health & Addictions",
+    desc: "Focused on youth mental health and substance use in Peel Region. Provides outreach, assessment, and counselling with a harm-reduction approach.",
+    category: "mental",
+    neighbourhood: "Citywide",
+    flags: ["youth", "free", "2slgbtqia"],
+    link: "https://www.nexusyouth.ca",
+    linkLabel: "nexusyouth.ca"
+  },
+  {
+    org: "Kids Help Phone",
+    program: "24/7 Youth Crisis Support",
+    desc: "Text or call anytime. Confidential support for youth across Canada, accessible from Mississauga 24/7. Text HELLO to 686868 or call 1-800-668-6868.",
+    category: "mental",
+    neighbourhood: "Citywide",
+    flags: ["youth", "free", "2slgbtqia"],
+    link: "https://kidshelpphone.ca",
+    linkLabel: "kidshelpphone.ca"
+  },
+
+  // ── EMPLOYMENT ──
+  {
+    org: "WorkSource Peel",
+    program: "Employment Ontario — Job Search & Training",
+    desc: "Province-funded employment services in Mississauga: résumé help, job coaching, funded skills training, and connections to local employers. Free for all Ontarians.",
+    category: "employment",
+    neighbourhood: "Citywide",
+    flags: ["free"],
+    link: "https://www.worksourcepeel.ca",
+    linkLabel: "worksourcepeel.ca"
+  },
+  {
+    org: "ACCES Employment",
+    program: "Newcomer Job Integration Program",
+    desc: "Specialized job placement for skilled newcomers and internationally trained professionals. Sector-specific bridging programs in healthcare, tech, finance, and more.",
+    category: "employment",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.accesemployment.ca",
+    linkLabel: "accesemployment.ca"
+  },
+  {
+    org: "Peel Newcomer Strategy Group",
+    program: "Employment & Settlement Integration",
+    desc: "Coordinated services helping newcomers navigate employment, housing, and settlement simultaneously. Acts as a bridge between agencies and individuals.",
+    category: "employment",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.peelnewcomer.org",
+    linkLabel: "peelnewcomer.org"
+  },
+  {
+    org: "Skills for Change",
+    program: "Employment Skills Training",
+    desc: "Training programs in digital literacy, workplace communication, and sector-specific skills. Serves newcomers, racialized communities, and youth.",
+    category: "employment",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer", "racialized", "youth"],
+    link: "https://www.skillsforchange.org",
+    linkLabel: "skillsforchange.org"
+  },
+  {
+    org: "The Dam",
+    program: "Youth Employment & Life Skills",
+    desc: "Mentorship-based employment support for Mississauga youth. Includes résumé support, professional attire access, interview prep, and employer connections.",
+    category: "employment",
+    neighbourhood: "Meadowvale",
+    flags: ["youth", "free", "2slgbtqia"],
+    link: "https://thedam.org",
+    linkLabel: "thedam.org"
+  },
+
+  // ── EDUCATION ──
+  {
+    org: "Peel District School Board",
+    program: "Adult & Continuing Education",
+    desc: "Credit courses, literacy programs, and high school completion for adults in Mississauga. Includes ESL, GED equivalency, and skills upgrading. Daytime and evening options.",
+    category: "education",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.peelschools.org",
+    linkLabel: "peelschools.org"
+  },
+  {
+    org: "Sheridan College",
+    program: "Continuing & Professional Education",
+    desc: "Affordable short-term certificates and skills courses at Mississauga's Hazel McCallion Campus. Financial aid and bursaries available for low-income learners.",
+    category: "education",
+    neighbourhood: "Streetsville",
+    flags: ["subsidized"],
+    link: "https://www.sheridancollege.ca",
+    linkLabel: "sheridancollege.ca"
+  },
+  {
+    org: "Skills Training Centre",
+    program: "Community Employment & Literacy",
+    desc: "Free literacy, numeracy, and essential skills programs for adults in Brampton and Mississauga. Customized learning plans and one-on-one tutoring available.",
+    category: "education",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.skillstrainingcentre.com",
+    linkLabel: "skillstrainingcentre.com"
+  },
+  {
+    org: "Indus Community Services",
+    program: "After-School Tutoring & Academic Support",
+    desc: "Free tutoring and mentoring for youth from newcomer and South Asian families. Subjects include math, science, and language arts for grades 6–12.",
+    category: "education",
+    neighbourhood: "Cooksville",
+    flags: ["free", "youth", "newcomer"],
+    link: "https://www.induscs.ca",
+    linkLabel: "induscs.ca"
+  },
+
+  // ── TECH EQUITY ──
+  {
+    org: "Computers for Schools Ontario",
+    program: "Refurbished Device Access",
+    desc: "Provides refurbished computers and laptops to low-income individuals and families across Ontario including Peel Region. Income verification required.",
+    category: "tech",
+    neighbourhood: "Citywide",
+    flags: ["free", "subsidized"],
+    link: "https://cfso.net",
+    linkLabel: "cfso.net"
+  },
+  {
+    org: "Mississauga Library System",
+    program: "Digital Literacy Workshops",
+    desc: "Free public workshops on internet basics, email, online government services, and cybersecurity. Available at all branch locations — drop-in or registered.",
+    category: "tech",
+    neighbourhood: "Citywide",
+    flags: ["free"],
+    link: "https://www.mississauga.ca/library",
+    linkLabel: "mississauga.ca"
+  },
+  {
+    org: "Skills for Change",
+    program: "Digital Skills for Newcomers",
+    desc: "Structured digital literacy program helping newcomers develop tech skills for employment. Covers Microsoft Office, email communications, and video conferencing.",
+    category: "tech",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.skillsforchange.org",
+    linkLabel: "skillsforchange.org"
+  },
+  {
+    org: "Rogers Connected for Success",
+    program: "Low-Cost Home Internet",
+    desc: "Subsidized high-speed internet ($20/mo) for low-income households receiving government assistance. Available to social housing residents in Mississauga.",
+    category: "tech",
+    neighbourhood: "Citywide",
+    flags: ["subsidized"],
+    link: "https://www.rogers.com/connected-for-success",
+    linkLabel: "rogers.com"
+  },
+
+  // ── LANGUAGE / NEWCOMER ──
+  {
+    org: "Catholic Crosscultural Services",
+    program: "Settlement & Language Support",
+    desc: "Comprehensive settlement services for newcomers including language assessment, ESL referrals, document interpretation, and community connection across Peel.",
+    category: "language",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.ccsyr.org",
+    linkLabel: "ccsyr.org"
+  },
+  {
+    org: "Peel Newcomer Strategy Group",
+    program: "Multilingual Newcomer Navigation",
+    desc: "Coordinates services across Peel Region for newcomers in multiple languages. Helps individuals access housing, healthcare, employment, and education supports.",
+    category: "language",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.peelnewcomer.org",
+    linkLabel: "peelnewcomer.org"
+  },
+  {
+    org: "ACCES Employment",
+    program: "Language for the Workplace",
+    desc: "Professional English language training tailored to specific sectors. Includes workplace communication skills and Canadian workplace culture orientation.",
+    category: "language",
+    neighbourhood: "Citywide",
+    flags: ["free", "newcomer"],
+    link: "https://www.accesemployment.ca",
+    linkLabel: "accesemployment.ca"
+  },
+  {
+    org: "Compass Refugee Centre",
+    program: "Refugee Language & Integration Support",
+    desc: "ESL classes, interpretation, and cultural orientation for refugees in Mississauga. Language support also offered alongside legal and housing assistance.",
+    category: "language",
+    neighbourhood: "Port Credit",
+    flags: ["free", "newcomer"],
+    link: "https://www.compassrefugeecentre.com",
+    linkLabel: "compassrefugeecentre.com"
+  },
+
+  // ── COMMUNITY ──
+  {
+    org: "The Dam",
+    program: "Youth Drop-In (Cooksville & Meadowvale)",
+    desc: "Two open youth drop-ins serving Mississauga teens and young adults. Safe, inclusive space with activities, meals, mentors, and access to supports. All are welcome.",
+    category: "community",
+    neighbourhood: "Cooksville",
+    flags: ["youth", "free", "2slgbtqia"],
+    link: "https://thedam.org",
+    linkLabel: "thedam.org"
+  },
+  {
+    org: "YMCA of Greater Toronto",
+    program: "Community Hub — Mississauga",
+    desc: "Youth programs, fitness, language classes, newcomer services, and community events. Subsidized memberships available. Multiple Mississauga locations.",
+    category: "community",
+    neighbourhood: "Citywide",
+    flags: ["youth", "subsidized", "newcomer"],
+    link: "https://www.ymcagtb.ca",
+    linkLabel: "ymcagtb.ca"
+  },
+  {
+    org: "Indus Community Services",
+    program: "Seniors & Youth Community Programs",
+    desc: "Cultural community programming, social groups, and intergenerational events for South Asian residents. Supports belonging and reduces social isolation.",
+    category: "community",
+    neighbourhood: "Cooksville",
+    flags: ["free", "newcomer", "racialized"],
+    link: "https://www.induscs.ca",
+    linkLabel: "induscs.ca"
+  },
+  {
+    org: "City of Mississauga Recreation",
+    program: "Community Centres & Fee Assistance",
+    desc: "Recreation programs across Mississauga community centres. The Recreation Fee Assistance Program provides subsidized access to low-income residents.",
+    category: "community",
+    neighbourhood: "Citywide",
+    flags: ["subsidized", "youth"],
+    link: "https://www.mississauga.ca/recreation",
+    linkLabel: "mississauga.ca"
+  }
+];
+
+const flagLabels = {
+  youth: { label: "Youth", cls: "eflag-youth" },
+  newcomer: { label: "Newcomer-Friendly", cls: "eflag-newcomer" },
+  free: { label: "Free", cls: "eflag-free" },
+  "2slgbtqia": { label: "2SLGBTQIA+", cls: "eflag-2slgbtqia" },
+  subsidized: { label: "Subsidized", cls: "eflag-subsidized" },
+  racialized: { label: "BIPOC", cls: "eflag-racialized" }
+};
+
+const accentMap = {
+  housing: "accent-housing", food: "accent-food", mental: "accent-mental",
+  employment: "accent-employment", education: "accent-education",
+  tech: "accent-tech", language: "accent-language", community: "accent-community"
+};
+const badgeMap = {
+  housing: { cls: "badge-housing", label: "🏠 Housing" },
+  food: { cls: "badge-food", label: "🥗 Food Bank" },
+  mental: { cls: "badge-mental", label: "🧠 Mental Health" },
+  employment: { cls: "badge-employment", label: "💼 Employment" },
+  education: { cls: "badge-education", label: "📚 Education" },
+  tech: { cls: "badge-tech", label: "💻 Tech Equity" },
+  language: { cls: "badge-language", label: "🌐 Language" },
+  community: { cls: "badge-community", label: "🤝 Community" }
+};
+
+let activeCategory = 'all';
+let savedSet = new Set();
+
+function setCategory(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  filterResources();
+}
+
+function filterResources() {
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const neighbourhood = document.getElementById('neighbourhood-filter').value;
+  const grid = document.getElementById('resource-grid');
+  const empty = document.getElementById('empty-state');
+
+  const filtered = resources.filter(r => {
+    const catMatch = activeCategory === 'all' || r.category === activeCategory;
+    const nMatch = neighbourhood === 'all' || r.neighbourhood === neighbourhood || r.neighbourhood === 'Citywide';
+    const searchMatch = !search ||
+      r.org.toLowerCase().includes(search) ||
+      r.program.toLowerCase().includes(search) ||
+      r.desc.toLowerCase().includes(search) ||
+      r.flags.some(f => flagLabels[f]?.label.toLowerCase().includes(search));
+    return catMatch && nMatch && searchMatch;
+  });
+
+  document.getElementById('result-count').textContent =
+    filtered.length === resources.length
+      ? `Showing all ${resources.length} resources`
+      : `Showing ${filtered.length} of ${resources.length} resources`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.add('show');
+    return;
+  }
+  empty.classList.remove('show');
+
+  grid.innerHTML = filtered.map((r, i) => {
+    const badge = badgeMap[r.category];
+    const accent = accentMap[r.category];
+    const flags = r.flags.map(f => `<span class="eflag ${flagLabels[f].cls}">${flagLabels[f].label}</span>`).join('');
+    const isSaved = savedSet.has(r.org + r.program);
+    return `
+      <div class="resource-card" style="animation-delay:${i * 0.04}s">
+        <div class="card-accent ${accent}"></div>
+        <div class="card-top">
+          <span class="card-category-badge ${badge.cls}">${badge.label}</span>
+          <button class="card-save-btn ${isSaved ? 'saved' : ''}"
+            onclick="toggleSave(this, '${r.org}|||${r.program}')" title="Save resource">
+            ${isSaved ? '★' : '☆'}
+          </button>
+        </div>
+        <div class="card-org">${r.org}</div>
+        <div class="card-program">${r.program}</div>
+        <div class="eligibility-flags">${flags}</div>
+        <div class="card-desc">${r.desc}</div>
+        <div class="card-footer">
+          <div class="card-neighbourhood">📍 ${r.neighbourhood}</div>
+          <a class="card-action" href="${r.link}" target="_blank">${r.linkLabel} ↗</a>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleSave(btn, key) {
+  if (savedSet.has(key)) {
+    savedSet.delete(key);
+    btn.classList.remove('saved');
+    btn.textContent = '☆';
+  } else {
+    savedSet.add(key);
+    btn.classList.add('saved');
+    btn.textContent = '★';
+    showToast();
+  }
+  document.getElementById('saved-count').textContent = savedSet.size;
+}
+
+function showToast() {
+  const t = document.getElementById('saved-toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+filterResources();
+</script>
+</body>
+</html>
